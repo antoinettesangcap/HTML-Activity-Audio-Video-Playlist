@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity for Audio and Video</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0; /* light pink background */
+      text-align: center;
+      margin-top: 50px;
+      color: #c71585;
+    }
+    h1 {
+      color: #ff1493;
+    }
+    h2 {
+      color: #ff69b4;
+    }
+    .playlist {
+      width: 320px;
+      margin: 0 auto;
+      background-color: #fff;
+      border: 2px solid #ffc0cb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+    }
+    audio, video {
+      width: 100%;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      background-color: #ffe6f0;
+    }
+    .song {
+      border: 1px solid #ffc0cb;
+      padding: 10px;
+      margin: 8px 0;
+      background-color: #ffe6f0;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background-color 0.3s, transform 0.2s;
+      font-weight: bold;
+      color: #c71585;
+    }
+    .song:hover {
+      background-color: #ffb6c1;
+      transform: scale(1.03);
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 20px;
+      background-color: #ff69b4;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(255,105,180,0.3);
+      transition: background-color 0.2s;
+    }
+    .back-btn:hover {
+      background-color: #ff1493;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎵 Activity for Audio and Video 🎵</h1>
+  <h2>Sample Output</h2>
+
+  <div class="playlist">
+    <h3>💗 My Playlist 💗</h3>
+
+    <audio id="audioPlayer" controls>
+      <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <video id="videoPlayer" width="300" controls style="display:none;">
+      <source src="" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="song" onclick="playAudio('/uploads/no tears left to cry.mp3')">🎧 Song 1</div>
+    <div class="song" onclick="playAudio('/uploads/Save your tears.mp3')">🎧 Song 2</div>
+    <div class="song" onclick="playVideo('/uploads/no tears left to cry-MV.mp4')">🎬 Music Video 1</div>
+    <div class="song" onclick="playVideo('/uploads/Save your tears-MV.mp4')">🎬 Music Video 2</div>
+  </div>
+
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+  <script>
+    const audioPlayer = document.getElementById('audioPlayer');
+    const videoPlayer = document.getElementById('videoPlayer');
+
+    function playAudio(src) {
+      videoPlayer.style.display = 'none';
+      audioPlayer.style.display = 'block';
+      audioPlayer.src = src;
+      audioPlayer.play();
+    }
+
+    function playVideo(src) {
+      audioPlayer.style.display = 'none';
+      videoPlayer.style.display = 'block';
+      videoPlayer.src = src;
+      videoPlayer.play();
+    }
+  </script>
+
+</body>
+</html>
